@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FácilCelular PRO+</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to bottom, #dfe9f3, #ffffff);
+    text-align: center;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+button {
+    width: 90%;
+    padding: 30px;
+    margin: 15px;
+    font-size: 28px;
+    border-radius: 20px;
+    border: none;
+}
+
+.ligar { background-color: #4CAF50; color: white; }
+.whats { background-color: #25D366; color: white; }
+.hora { background-color: #FF9800; color: white; }
+.ajuda { background-color: #f44336; color: white; }
+.voz { background-color: #9C27B0; color: white; }
+</style>
+</head>
+
+<body>
+
+<h1>📱 FácilCelular PRO+</h1>
+
+<button class="ligar" onclick="ligar()">📞 Ligar Filho</button>
+<button class="whats" onclick="whatsapp()">💬 WhatsApp</button>
+<button class="hora" onclick="verHora()">⏰ Ver Hora</button>
+<button class="ajuda" onclick="ajuda()">🚨 Emergência</button>
+<button class="voz" onclick="falar()">🎤 Falar</button>
+
+<script>
+function ligar() {
+    window.location.href = "tel:+5511999999999";
+}
+
+function whatsapp() {
+    window.open("https://wa.me/5511999999999", "_blank");
+}
+
+function verHora() {
+    let agora = new Date();
+    alert("Agora são: " + agora.toLocaleTimeString());
+}
+
+function ajuda() {
+    alert("🚨 Ligando para ajuda...");
+    window.location.href = "tel:+5511999999999";
+}
+
+// 🎤 VOZ
+function falar() {
+    const reconhecimento = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    reconhecimento.lang = "pt-BR";
+
+    reconhecimento.start();
+
+    reconhecimento.onresult = function(event) {
+        let comando = event.results[0][0].transcript.toLowerCase();
+
+        if (comando.includes("ligar")) {
+            ligar();
+        }
+        else if (comando.includes("mensagem") || comando.includes("whatsapp")) {
+            whatsapp();
+        }
+        else if (comando.includes("hora")) {
+            verHora();
+        }
+        else if (comando.includes("ajuda") || comando.includes("socorro")) {
+            ajuda();
+        } else {
+            alert("Não entendi 😕");
+        }
+    }
+}
+</script>
+
+</body>
+</html>
